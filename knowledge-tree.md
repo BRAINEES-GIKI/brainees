@@ -28,7 +28,6 @@ Do not delete a node that another person added. If you disagree with it, add a "
 ## Diagram
 
 ```mermaid
-
 flowchart TD
     ROOT(["Why do neural networks generalize?"])
 
@@ -52,7 +51,7 @@ flowchart TD
     O3 --> P03
     O1 --> P03
 
-    O4(("open: what makes a pattern 'simple'<br/>for a network? fewer bits to describe?"))
+    O4(("open: what makes a pattern simple<br/>for a network? fewer bits to describe?"))
     P03 -.-> O4
     O2 -.-> O4
 
