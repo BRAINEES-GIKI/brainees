@@ -1,0 +1,43 @@
+Brainees Session 1 2026
+
+Generalization
+
+Generalization = Test Error − Train Error.
+
+It tells us how well the model does on new data compared to the data it trained on. The smaller the gap, the better it generalizes.
+
+Higher generalization does not necessarily guarantee a high accuracy.
+
+Methods Conventionally Challenged (VC)
+
+True labels, Gaussian labels, pixeled labels and random labels over the Pixelnet architecture.
+
+The idea is to train on all of these, even the random ones, and see if the usual methods like VC can still explain generalization.
+
+Regularization
+
+A regularization technique is used to minimize losses and to stop the model from overfitting.
+
+Two types of regularization:
+• Intrinsic regularization
+• Extrinsic regularization
+
+False labelling of data.
+
+2n + d
+
+2n + d when n ≥ d, where d = number of features.
+
+2n + d is a neural network made by them. It shows that a network with this many parameters can fit n samples with d features, even when the labels are random.
+
+Drop and Pixel Movement
+
+Drop and pixel movement do not have a very significant effect over training and test data. However, a significant shift can be observed in true labeled and random labeled data.
+
+Less Important Features
+
+A technique where the less important feature is turned off, so the model focuses on the ones that matter more.
+
+Early Stopping
+
+Early stopping is a method of stopping overfitting (threshold). Training error keeps going down, but test error goes down and then starts to rise again. We stop training at the threshold, the point where the test error is lowest.

@@ -1,0 +1,41 @@
+Reconciling Modern ML Practice and the Bias Variance Trade off
+
+Belkin, Hsu, Ma, Mandal (2019)
+
+Main problem
+• Classical ML says: balance underfitting and overfitting. Model too simple → misses the pattern. Model too complex → memorizes noise.
+• But modern practice does the opposite. Huge models (neural nets) are trained until they fit the training data perfectly (interpolation), and they still do well on test data.
+• So the textbook theory and what people actually see don't match.
+
+Classical view (U shaped curve)
+• Low capacity → high bias, high error
+• Medium capacity → sweet spot
+• High capacity → high variance, overfitting, test error goes up
+• Idea was always: stop before you hit that overfit zone.
+
+What the paper shows: double descent
+• The U curve is only the first part of the story.
+• Test error goes down, then up (peak), then comes back down again as the model gets even bigger.
+• The peak sits at the interpolation threshold, the point where the model is just big enough to fit the training data exactly.
+• Past that point, more capacity = better performance, not worse.
+• So the classical U curve is a part of a bigger curve, not wrong, just incomplete.
+
+Evidence
+• Seen across lots of models and datasets, not just deep learning: neural nets, random forests, random Fourier features, boosting.
+• Tested on standard datasets (MNIST etc.), so it's not a one off.
+
+Why does it happen? (their idea)
+• Beyond the threshold there are many models that fit the data perfectly.
+• The learning algorithm ends up picking the "simplest" or smoothest one among them (smallest norm).
+• Bigger function class → more room to find a smooth fit → better generalization.
+• So what matters isn't just parameter count, it's how the algorithm picks a solution (inductive bias).
+
+Why it matters
+• Explains why overparameterized models work.
+• Shows classical analysis has limits.
+• Links to scaling, generalization, and later work on why big models behave well.
+
+My connections
+• Types of generalization: in distribution vs out of distribution
+• Double descent mostly explains in distribution generalization.
+• OOD generalization is still the open question → ties into AI safety and alignment.
